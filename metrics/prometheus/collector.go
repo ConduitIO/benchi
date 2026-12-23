@@ -173,6 +173,7 @@ func (c *Collector) initScrapeManager(registry *prometheus.Registry, promCfg *co
 		c.logger.With("collector.prometheus", "scrape manager"),
 		nil,
 		db,
+		nil, // appendableV2: db implements storage.Appendable, and NewManager takes exactly one of the two.
 		registry,
 	)
 	if err != nil {
