@@ -35,6 +35,7 @@ func RunInContainer(ctx context.Context, logger *slog.Logger, container, command
 	}
 
 	// Build the docker run command
+	//nolint:noctx // runDockerCmd handles ctx itself: SIGINT first, kill after 10s. CommandContext would SIGKILL at once.
 	dockerCmd := exec.Command("docker",
 		"exec",
 		"--interactive",     // Keep stdin open
@@ -51,6 +52,7 @@ func RunInDockerNetwork(ctx context.Context, logger *slog.Logger, image, network
 	container := randomContainerName()
 
 	// Build the docker run command
+	//nolint:noctx // runDockerCmd handles ctx itself: SIGINT first, kill after 10s. CommandContext would SIGKILL at once.
 	dockerCmd := exec.Command("docker",
 		"run",
 		"--rm",                   // Remove container after execution
